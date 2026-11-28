@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.content.Intent
 import org.example.playlistmaker_antonzenin.ui.theme.PlayListMaker_AntonZeninTheme
 
 class MainActivity : ComponentActivity() {
@@ -71,10 +72,17 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
             val menuItems = listOf(
-                "Поиск" to R.drawable.ic_search,
                 "Плейлисты" to R.drawable.ic_playlists,
                 "Избранное" to R.drawable.ic_favorite,
-                "Настройки" to R.drawable.ic_settings
+            )
+
+            MenuRow(
+                title = "Поиск",
+                iconRes = R.drawable.ic_search,
+                onClick = {
+                    val intent = Intent(context, SearchActivity::class.java)
+                    context.startActivity(intent)
+                }
             )
 
             menuItems.forEach { (title, iconRes) ->
@@ -90,6 +98,14 @@ fun MainScreen(modifier: Modifier = Modifier) {
                     }
                 )
             }
+            MenuRow(
+                title = "Настройки",
+                iconRes = R.drawable.ic_settings,
+                onClick = {
+                    val intent = Intent(context, SettingsActivity::class.java)
+                    context.startActivity(intent)
+                }
+            )
         }
     }
 }
