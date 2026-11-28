@@ -70,17 +70,26 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 .background(Color.White)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
-            MenuRow(
-                title = "Поиск",
-                iconRes = R.drawable.ic_search,
-                onClick = {
-                    Toast.makeText(
-                        context,
-                        "Нажата кнопка \"Поиск\"",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+            val menuItems = listOf(
+                "Поиск" to R.drawable.ic_search,
+                "Плейлисты" to R.drawable.ic_playlists,
+                "Избранное" to R.drawable.ic_favorite,
+                "Настройки" to R.drawable.ic_settings
             )
+
+            menuItems.forEach { (title, iconRes) ->
+                MenuRow(
+                    title = title,
+                    iconRes = iconRes,
+                    onClick = {
+                        Toast.makeText(
+                            context,
+                            "Нажата кнопка \"$title\"",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                )
+            }
         }
     }
 }
